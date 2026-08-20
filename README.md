@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+Janet Starr Fine Art — portfolio website. Next.js (App Router, static export) + Tailwind CSS + TinaCMS.
 
-## Getting Started
-
-First, run the development server:
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) for the site.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Editing content
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+All site content (artwork, bio, statement, contact info) lives as markdown files in `content/`, edited either directly or through TinaCMS's visual editor.
 
-## Learn More
+**Visual editor (recommended):** with `npm run dev` running, open [http://localhost:3000/admin/index.html](http://localhost:3000/admin/index.html) → **Enter Edit Mode**. Changes save straight to the files in `content/`. Commit and push those changes to publish them (Cloudflare Pages rebuilds the site automatically on push).
 
-To learn more about Next.js, take a look at the following resources:
+**Direct edit:** open any file under `content/work/*.md` (one per piece) or `content/pages/about.md` / `content/pages/contact.md` and edit the frontmatter/text directly.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Artwork images live in `public/images/work/`; upload new photography there (or via the TinaCMS media manager) and update the `image:` path in the piece's markdown file.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Placeholder content still to replace
 
-## Deploy on Vercel
+- **CV**: `public/cv/janet-starr-cv.pdf` is a placeholder — replace with Janet's real CV (keep the same filename, or update `cvFile` in `content/pages/about.md`).
+- **Three pieces with incomplete details** (`Shave Ice`, `Drunk Clowns 9 Steps Forward`, `Drunk Clowns 9 Steps Back`): their size/medium/price fields are marked `TBD` because the source material referenced a details document that wasn't available during the build. Fill these in via the CMS.
+- All artwork photos were extracted from low-resolution reference screenshots. Swap in real high-resolution photography before launch.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Enabling the visual editor on the live site (optional)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Right now the TinaCMS visual editor only runs locally (`npm run dev`). To make `/admin` work on the deployed site too, sign up for a free [Tina Cloud](https://tina.io) account (this step needs to be done by the site owner — an AI assistant can't create third-party accounts), connect this repo, then add the two environment variables Tina Cloud gives you (`NEXT_PUBLIC_TINA_CLIENT_ID`, `TINA_TOKEN`) to Cloudflare Pages, and switch the Pages build command to `npm run build:tina-cloud`.
+
+## Deploying to Cloudflare Pages
+
+- Build command: `npm run build`
+- Build output directory: `out`
+- The site is a static export (`output: "export"` in `next.config.ts`) — no server runtime required.
+
+## Tech stack
+
+- Next.js App Router, static export
+- Tailwind CSS v4
+- TinaCMS (local/self-hosted mode by default)
