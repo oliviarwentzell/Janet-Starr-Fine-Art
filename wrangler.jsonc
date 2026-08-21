@@ -1,0 +1,9 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "janet-starr-fine-art",
+  "compatibility_date": "2026-08-21",
+  "assets": {
+    "directory": "out",
+    "not_found_handling": "404-page"
+  }
+}
