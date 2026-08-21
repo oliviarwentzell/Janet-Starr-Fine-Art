@@ -1,6 +1,7 @@
 ---
 title: The Commentator
 image: /images/tcom.jpg
+detailImage: '/images/work/The-Commentator-detail.jpg'
 palette: vibrant
 series: 'The Peanut Gallery '
 medium: Mixed Media

@@ -1,6 +1,7 @@
 ---
 title: Marco Polo
 image: /images/mp.jpg
+detailImage: '/images/work/Marco-Polo-detail.jpg'
 palette: vibrant
 series: Summertime
 medium: Mixed Media

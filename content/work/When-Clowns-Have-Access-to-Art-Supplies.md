@@ -1,6 +1,7 @@
 ---
 title: When Clowns Have Access to Art Supplies
 image: /images/wcha.jpg
+detailImage: '/images/work/When-Clowns-Have-Access-to-Art-Supplies-detail.jpg'
 palette: vibrant
 series: Circus
 medium: Mixed Media

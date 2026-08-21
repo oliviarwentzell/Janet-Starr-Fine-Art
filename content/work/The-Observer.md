@@ -1,6 +1,7 @@
 ---
 title: The Observer
 image: /images/to.jpg
+detailImage: '/images/work/The-Observer-detail.jpg'
 palette: vibrant
 series: 'The Peanut Gallery '
 medium: Mixed Media
