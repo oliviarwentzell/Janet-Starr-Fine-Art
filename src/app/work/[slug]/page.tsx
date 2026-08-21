@@ -1,8 +1,8 @@
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getAllWork, getWorkBySlug, formatPrice } from "@/lib/content";
 import { workAltText } from "@/lib/types";
 import BackToWorkLink from "@/components/BackToWorkLink";
+import ZoomableImage from "@/components/ZoomableImage";
 
 export function generateStaticParams() {
   return getAllWork().map((piece) => ({ slug: piece.slug }));
@@ -45,16 +45,10 @@ export default async function WorkDetailPage(props: PageProps<"/work/[slug]">) {
       <BackToWorkLink />
 
       <div className="grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-16">
-        <div className="relative aspect-square w-full overflow-hidden bg-neutral-100">
-          <Image
-            src={piece.detailImage || piece.image}
-            alt={workAltText(piece)}
-            fill
-            sizes="(min-width: 768px) 50vw, 100vw"
-            className="object-cover"
-            priority
-          />
-        </div>
+        <ZoomableImage
+          src={piece.detailImage || piece.image}
+          alt={workAltText(piece)}
+        />
 
         <div>
           <h1 className="text-3xl font-medium text-neutral-900 sm:text-4xl">
