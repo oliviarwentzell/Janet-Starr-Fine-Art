@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import type { Palette, WorkPiece } from "@/lib/types";
 import { formatPrice, workAltText } from "@/lib/types";
 
@@ -13,12 +14,29 @@ const filters: { label: string; value: Palette | "all" }[] = [
 ];
 
 export default function WorkGrid({ pieces }: { pieces: WorkPiece[] }) {
-  const [filter, setFilter] = useState<Palette | "all">("all");
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+
+  const rawFilter = searchParams.get("filter");
+  const filter: Palette | "all" =
+    rawFilter === "neutrals" || rawFilter === "vibrant" ? rawFilter : "all";
 
   const visible = useMemo(
     () => (filter === "all" ? pieces : pieces.filter((p) => p.palette === filter)),
     [pieces, filter]
   );
+
+  function handleFilterChange(value: Palette | "all") {
+    const params = new URLSearchParams(searchParams.toString());
+    if (value === "all") {
+      params.delete("filter");
+    } else {
+      params.set("filter", value);
+    }
+    const query = params.toString();
+    router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
+  }
 
   return (
     <div>
@@ -31,7 +49,7 @@ export default function WorkGrid({ pieces }: { pieces: WorkPiece[] }) {
           <button
             key={f.value}
             type="button"
-            onClick={() => setFilter(f.value)}
+            onClick={() => handleFilterChange(f.value)}
             aria-pressed={filter === f.value}
             className={`pb-1 transition-colors hover:text-neutral-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-900 ${
               filter === f.value

@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { getAllWork } from "@/lib/content";
 import WorkGrid from "@/components/WorkGrid";
 
@@ -24,7 +25,9 @@ export default function WorkPage() {
         </p>
       </header>
 
-      <WorkGrid pieces={pieces} />
+      <Suspense fallback={null}>
+        <WorkGrid pieces={pieces} />
+      </Suspense>
     </div>
   );
 }
