@@ -11,7 +11,7 @@ export default function ContactPage() {
 
   return (
     <div className="mx-auto max-w-6xl px-6 py-14 sm:px-8">
-      <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-2 md:gap-16">
+      <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-[2fr_3fr] md:gap-16">
         <div>
           <h1 className="text-3xl font-medium text-neutral-900 sm:text-4xl">
             Contact
